@@ -1,0 +1,57 @@
+local k1 = 5
+local k2 = 4
+local xy1 = {51527,20585}
+local xy2 = {56572, 28783}
+
+function OnEvent(event, arg)
+  if event == "MOUSE_BUTTON_PRESSED" and arg == k1 then
+    OutputLogMessage("Script started")
+    Sleep(200)
+    PressMouseButton(1)
+    Sleep(50)
+    Sleep(1)
+    PressKey("tab")
+    Sleep(1)
+    ReleaseKey("tab")
+    Sleep(1)
+    MoveMouseTo(xy1[1],xy1[2])
+    Sleep(1)
+    PressMouseButton(3)
+    Sleep(1)
+    ReleaseMouseButton(3)
+    Sleep(1)
+    MoveMouseTo(xy2[1], xy2[2])
+    Sleep(1)
+    PressMouseButton(1)
+    Sleep(1)
+    ReleaseMouseButton(1)
+    Sleep(1)
+    PressKey("TAB")
+    Sleep(1)
+    ReleaseKey("TAB")
+    Sleep(1)
+    PressKey("f1")
+    Sleep(50)
+    ReleaseKey("f1")
+    Sleep(10)
+    PressKey("H")
+    Sleep(50)
+    ReleaseKey("H")
+    Sleep(800)
+    PressKey("f1")
+    Sleep(50)
+    ReleaseKey("f1")
+    Sleep(15)
+    PressMouseButton(1)
+    Sleep(50)
+    ReleaseMouseButton(1)
+    Sleep(50)
+  
+    PlayMacro("Dupe")
+  end
+  
+  if event == "MOUSE_BUTTON_PRESSED" and arg == k2 then
+    AbortMacro()
+    OutputLogMessage("Script ended")
+  end
+end
